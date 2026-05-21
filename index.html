@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Gift</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <audio id="birthdayMusic" src="assets/music/musik-ulang-tahun.mp3"></audio>
+  <audio id="danceMusic" src="assets/music/musik-goyang.mp3"></audio>
+
+  <main class="app">
+
+    <!-- Scene 1: Opening -->
+    <section class="scene active" id="openingScene">
+      <div class="stars"></div>
+      <div class="card opening-card">
+        <img src="assets/gifs/kucing-biasa-01.gif" alt="Kucing lucu" class="cat-gif" />
+        <h1>Ada sesuatu nih buat kamu...</h1>
+        <p>dibuka pelan-pelan aja, jangan kabur, videoin dulu, sama volumenya digedein 😾</p>
+        <button id="startBtn">Buka Kadonya 🎁</button>
+      </div>
+    </section>
+
+    <!-- Scene 2: Countdown -->
+    <section class="scene" id="countdownScene">
+      <div class="countdown-number" id="countdownNumber">3</div>
+      <p class="small-text">siap-siap...</p>
+    </section>
+
+    <!-- Scene 3: Balloon -->
+    <section class="scene" id="balloonScene">
+      <div class="balloons">
+        <span>🎈</span>
+        <span>🎈</span>
+        <span>🎈</span>
+        <span>🎈</span>
+        <span>🎈</span>
+      </div>
+      <div class="card">
+        <img src="assets/gifs/kucing-menari-01.gif" alt="Kucing menari" class="cat-gif large" />
+        <h2>Yeay! Hari spesialnya dimulai 🎉</h2>
+        <p>ada yang ulang tahun nih...</p>
+      </div>
+    </section>
+
+    <!-- Scene 4: Cake -->
+    <section class="scene" id="cakeScene">
+      <div class="cake-confetti" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="card cake-card" id="cakeCard">
+        <p class="scene-kicker">momen paling penting</p>
+        <h2>Sebelum lanjut...</h2>
+
+        <div class="cake-showcase" id="cakeShowcase">
+          <div class="cake-balloon cake-balloon-left" aria-hidden="true"></div>
+          <div class="cake-balloon cake-balloon-right" aria-hidden="true"></div>
+
+          <span class="cake-star star-one" aria-hidden="true"></span>
+          <span class="cake-star star-two" aria-hidden="true"></span>
+          <span class="cake-star star-three" aria-hidden="true"></span>
+          <span class="floating-heart heart-one" aria-hidden="true"></span>
+          <span class="floating-heart heart-two" aria-hidden="true"></span>
+          <span class="floating-heart heart-three" aria-hidden="true"></span>
+
+          <img src="assets/gifs/kucing-biasa-02.gif" alt="Kucing lucu di samping kue" class="cake-cat cake-cat-left" />
+          <img src="assets/gifs/kucing-biasa-01.gif" alt="Kucing lucu di samping kue" class="cake-cat cake-cat-right" />
+
+          <div class="birthday-cake" aria-label="Kue ulang tahun pastel">
+            <div class="cake-candles">
+              <div class="candle candle-side candle-left">
+                <span class="cake-flame flame-small"></span>
+              </div>
+              <div class="candle candle-main">
+                <span class="cake-flame flame" id="flame"></span>
+                <div class="candle-smoke" id="candleSmoke" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="candle candle-side candle-right">
+                <span class="cake-flame flame-small"></span>
+              </div>
+            </div>
+
+            <div class="cake-tier cake-tier-top">
+              <div class="frosting frosting-top"></div>
+              <span class="sprinkle sprinkle-one"></span>
+              <span class="sprinkle sprinkle-two"></span>
+              <span class="sprinkle sprinkle-three"></span>
+              <span class="sprinkle sprinkle-four"></span>
+            </div>
+
+            <div class="cake-tier cake-tier-middle">
+              <div class="frosting frosting-middle"></div>
+              <span class="cream-dot dot-one"></span>
+              <span class="cream-dot dot-two"></span>
+              <span class="cream-dot dot-three"></span>
+              <span class="cream-dot dot-four"></span>
+            </div>
+
+            <div class="cake-tier cake-tier-bottom">
+              <div class="frosting frosting-bottom"></div>
+              <span class="sprinkle sprinkle-five"></span>
+              <span class="sprinkle sprinkle-six"></span>
+              <span class="sprinkle sprinkle-seven"></span>
+              <span class="sprinkle sprinkle-eight"></span>
+            </div>
+
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <p>tiup lilinnya dulu ya</p>
+        <button id="blowBtn">Tiup Lilinnya 🕯️</button>
+      </div>
+    </section>
+
+    <!-- Scene 5: Blow Candle -->
+    <section class="scene" id="blowScene">
+      <div class="blow-sparkle-field" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="card blow-card" id="blowCard">
+        <p class="scene-kicker">tarik napas dulu</p>
+        <div class="mini-countdown" id="miniCountdown">3</div>
+        <p id="wishText">siap-siap tiup...</p>
+      </div>
+    </section>
+
+    <!-- Scene 6: Dancing Cat -->
+    <section class="scene" id="danceScene">
+      <div class="card">
+        <h2>Lilinnya padam! 😼</h2>
+        <img src="assets/gifs/kucing-menari-02.gif" alt="Kucing menari" class="cat-gif large" />
+        <p>Sekarang waktunya kucing joget dulu.</p>
+      </div>
+    </section>
+
+    <!-- Scene 7: Letter -->
+    <section class="scene" id="letterScene">
+      <div class="letter-card">
+        <h2>Selamat ulang tahun yaa 💙</h2>
+        <p>
+          Maaf aku belum bisa ngerayain langsung bareng kamu kali ini.
+          Tapi aku tetap pengin hari ini terasa sedikit spesial,
+          walaupun cuma lewat halaman kecil ini.
+        </p>
+        <p>
+          Semoga kamu selalu dikelilingi hal-hal baik, dimudahkan dalam hal
+          yang sedang kamu usahakan, dan tetap jadi kamu yang lucu, hangat,
+          baik pake banget, tapi tetap aku sayang. Pokoknya hasianku.
+        </p>
+        <p>
+          Aku harap tahun ini membawa lebih banyak senyum, lebih banyak alasan
+          buat bahagia, dan lebih banyak momen yang nanti bisa kita ingat bareng.
+          Semoga juga kita bisa sabar dengan segala cobaan ini, dan sampai ketemu.
+        </p>
+        <button id="toGalleryBtn">Lihat Kenangan Kita 📷</button>
+      </div>
+    </section>
+
+    <!-- Scene 8: Gallery -->
+    <section class="scene" id="galleryScene">
+      <div class="gallery-scene-bg">
+        <div class="floating-note note-1">our little memories</div>
+        <div class="floating-note note-2">made with love</div>
+
+        <div class="gallery-layout upgraded-gallery">
+          <div class="gallery-header">
+            <p class="gallery-kicker">album kecil kita</p>
+            <h2>Potongan Kenangan 💙</h2>
+            <p class="gallery-subtitle">
+              beberapa momen kecil yang pengin aku simpan baik-baik
+            </p>
+          </div>
+
+          <div class="memory-stage">
+            <aside class="side-album solo-album" aria-label="Tentang kamu">
+              <p>Tentang kamu</p>
+              <div class="mini-photo-rail" id="soloPreviewRail"></div>
+            </aside>
+
+            <button id="prevBtn" class="gallery-nav left-nav">←</button>
+
+            <div class="photo-stack">
+              <div class="back-polaroid back-one"></div>
+              <div class="back-polaroid back-two"></div>
+
+              <div class="main-polaroid" id="mainPolaroid">
+                <div class="photo-label-row">
+                  <div class="photo-label" id="photoCounter">Memory 01 / 13</div>
+                  <div class="photo-category" id="photoCategory">Kita</div>
+                </div>
+                <img id="galleryImage" src="" alt="Foto kenangan" />
+                <p id="galleryCaption"></p>
+              </div>
+            </div>
+
+            <button id="nextBtn" class="gallery-nav right-nav">→</button>
+
+            <aside class="side-album together-album" aria-label="Tentang kita">
+              <p>Tentang kita</p>
+              <div class="mini-photo-rail" id="togetherPreviewRail"></div>
+            </aside>
+          </div>
+
+          <div class="gallery-dots" id="galleryDots"></div>
+
+          <button id="toEndingBtn" class="secondary-btn">Lanjut ke akhir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 9: Ending -->
+    <section class="scene" id="endingScene">
+      <div class="card">
+        <img src="assets/gifs/kucing-nangis.gif" alt="Kucing nangis" class="cat-gif large" />
+        <h2>Makasih pernah suka denganku</h2>
+        <p>
+          Semoga kamu suka hadiah kecil ini.
+          Walaupun sederhana ya, tapi ini dibuat dengan perasaanku.
+        </p>
+        <button id="restartBtn">Putar Ulang</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
